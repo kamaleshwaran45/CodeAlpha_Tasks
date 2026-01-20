@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack - Personal Fitness Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>FitTrack</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li data-tab="log">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span>Log Activity</span>
+                </li>
+                <li data-tab="history">
+                    <i class="fa-solid fa-list-ul"></i>
+                    <span>History</span>
+                </li>
+                <li data-tab="goals" id="goals-tab">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Goals</span>
+                </li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="user-info">
+                    <h4>User</h4>
+                    <p>Fitness Enthusiast</p>
+                </div>
+            </div>
+        </nav>
+
+        
+        <main class="main-content">
+            <header>
+                <div class="header-text">
+                    <h1>Welcome back!</h1>
+                    <p id="current-date">Today is ...</p>
+                </div>
+                <button id="quick-add-btn" class="btn primary-btn"><i class="fa-solid fa-plus"></i> Quick Log</button>
+            </header>
+
+            <section id="dashboard" class="view active">
+                <div class="stats-grid">
+                    <div class="stat-card calories">
+                        <div class="icon-box"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-info">
+                            <span class="label">Calories Burned</span>
+                            <h2 id="total-calories">0 kcal</h2>
+                            <p class="trend positive"><i class="fa-solid fa-arrow-up"></i> Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card workout">
+                        <div class="icon-box"><i class="fa-solid fa-dumbbell"></i></div>
+                        <div class="stat-info">
+                            <span class="label">Workouts</span>
+                            <h2 id="total-workouts">0</h2>
+                            <p class="trend">Sessions Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card time">
+                        <div class="icon-box"><i class="fa-solid fa-clock"></i></div>
+                        <div class="stat-info">
+                            <span class="label">Active Time</span>
+                            <h2 id="total-duration">0 min</h2>
+                            <p class="trend">Total Today</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid goals-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="label">Goals Met (Month)</span>
+                            <h2 id="goals-monthly">0</h2>
+                            <p class="trend">Days this month</p>
+                        </div>
+                        <div class="progress-ring" id="monthly-ring" style="--progress: 0;"></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="label">Goals Met (Year)</span>
+                            <h2 id="goals-yearly">0</h2>
+                            <p class="trend">Days this year</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="label">Calories (Week)</span>
+                            <h2 id="cals-week">0 kcal</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="label">Calories (Month)</span>
+                            <h2 id="cals-month">0 kcal</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="label">Calories (Year)</span>
+                            <h2 id="cals-year">0 kcal</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-section">
+                    <div class="chart-container main-chart">
+                        <div class="chart-header">
+                            <h3>Weekly Activity (Calories)</h3>
+                        </div>
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                    <div class="chart-container secondary-chart">
+                        <div class="chart-header">
+                            <h3>Workout Types</h3>
+                        </div>
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="log" class="view">
+                <div class="form-container">
+                    <h2>Log New Activity</h2>
+                    <form id="activity-form">
+                        <div class="form-group">
+                            <label>Activity Date</label>
+                            <input type="date" id="activity-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Activity Type</label>
+                            <select id="activity-type" required>
+                                <option value="Running">Running</option>
+                                <option value="Walking">Walking</option>
+                                <option value="Cycling">Cycling</option>
+                                <option value="Weightlifting">Weightlifting</option>
+                                <option value="Yoga">Yoga</option>
+                                <option value="HIIT">HIIT</option>
+                                <option value="Swimming">Swimming</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Duration (min)</label>
+                                <input type="number" id="activity-duration" placeholder="e.g. 45" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Calories Burned (kcal)</label>
+                                <input type="number" id="activity-calories" placeholder="e.g. 300" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Notes (Optional)</label>
+                            <textarea id="activity-notes" placeholder="How did it feel?"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn primary-btn large-btn">Save Activity</button>
+                    </form>
+                </div>
+            </section>
+
+    
+            <section id="history" class="view">
+                <div class="history-header">
+                    <h2>Activity History</h2>
+                    <button id="clear-history-btn" class="btn text-btn">Clear All</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <div class="empty-state">
+                        <i class="fa-solid fa-notebook"></i>
+                        <p>No activities logged yet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div id="goals-modal" class="modal hidden">
+                <div class="modal-content">
+                    <h3>Set Daily Goal</h3>
+                    <div class="form-group">
+                        <label>Target Calories (Daily)</label>
+                        <input type="number" id="goal-calories" value="500">
+                    </div>
+                    <button id="save-goals-btn" class="btn primary-btn">Save Goals</button>
+                    <button id="close-modal-btn" class="btn text-btn">Close</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden">Activity Logged Successfully!</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
